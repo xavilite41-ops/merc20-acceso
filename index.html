@@ -10,6 +10,24 @@
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
 
+  <script>
+    const instalada =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    if (instalada) {
+      window.location.replace(
+        'https://script.google.com/macros/s/AKfycbycLgQZhJ0v0icLvdJa7zyE-pm_0bZC2SOtn4k7HrASVKyGWjNGhRBq_fkzVyBvqhBM/exec'
+      );
+    } else {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js');
+        });
+      }
+    }
+  </script>
+
   <style>
     body {
       margin: 0;
@@ -50,21 +68,5 @@
     <p>Tu cesta de la compra, siempre a mano.</p>
     <p>Para instalarla, utiliza el menú de Chrome y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
   </div>
-
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
-    }
-
-    const instalada =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      window.navigator.standalone === true;
-
-    if (instalada) {
-      window.location.replace(
-        'https://script.google.com/macros/s/AKfycbycLgQZhJ0v0icLvdJa7zyE-pm_0bZC2SOtn4k7HrASVKyGWjNGhRBq_fkzVyBvqhBM/exec'
-      );
-    }
-  </script>
 </body>
 </html>
