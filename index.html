@@ -4,20 +4,67 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#237a4b">
-  <meta name="apple-mobile-web-app-title" content="Merc 2.0">
 
   <title>Merc 2.0</title>
 
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
 
-  <script>
-    window.location.replace(
-      "https://script.google.com/macros/s/AKfycbycLgQZhJ0v0icLvdJa7zyE-pm_0bZC2SOtn4k7HrASVKyGWjNGhRBq_fkzVyBvqhBM/exec"
-    );
-  </script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f4f6f3;
+      font-family: Arial, sans-serif;
+      color: #26332b;
+      text-align: center;
+    }
+
+    .contenedor {
+      padding: 30px;
+    }
+
+    img {
+      width: 120px;
+      height: 120px;
+    }
+
+    h1 {
+      color: #237a4b;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+  </style>
 </head>
+
 <body>
-  <p>Abriendo Merc 2.0...</p>
+  <div class="contenedor">
+    <img src="icon-192.png" alt="Merc 2.0">
+    <h1>Merc 2.0</h1>
+    <p>Tu cesta de la compra, siempre a mano.</p>
+    <p>Para instalarla, utiliza el menú de Chrome y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+
+    const instalada =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    if (instalada) {
+      window.location.replace(
+        'https://script.google.com/macros/s/AKfycbycLgQZhJ0v0icLvdJa7zyE-pm_0bZC2SOtn4k7HrASVKyGWjNGhRBq_fkzVyBvqhBM/exec'
+      );
+    }
+  </script>
 </body>
 </html>
